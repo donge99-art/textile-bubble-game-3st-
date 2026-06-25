@@ -1,0 +1,208 @@
+/* style.css - Cute "Bubble Bobble" & Pastel Candy Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=Dongle:wght@400;700&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+body {
+  font-family: 'Jua', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, #fef9c3 0%, #ffe4e6 50%, #e0f2fe 100%);
+  color: #1e1b4b; /* Deep Indigo for high-contrast bright theme */
+  overflow-x: hidden;
+}
+
+.font-cute {
+  font-family: 'Jua', sans-serif;
+}
+
+.font-dongle {
+  font-family: 'Dongle', sans-serif;
+}
+
+/* Custom Scrollbar for study book and log panels */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fef3c7;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff758f;
+  border: 3px solid #fef3c7;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff5d8f;
+}
+
+/* Neo-Brutalist Cute 3D Arcade Card style */
+.cute-card {
+  background: #ffffff;
+  border: 4px solid #1e1b4b; /* Deep dark border */
+  border-radius: 1.5rem;
+  box-shadow: 6px 6px 0px #1e1b4b;
+  transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cute-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px #1e1b4b;
+}
+
+/* Game Canvas container styling with Bubble Bobble cute border */
+#canvas-container {
+  position: relative;
+  border-radius: 2rem;
+  overflow: hidden;
+  border: 8px solid #1e1b4b; /* Thick cute border */
+  box-shadow: 10px 10px 0px #1e1b4b;
+  background-color: #fefdf7; /* Light creamy background for the canvas */
+}
+
+/* Cute Buttons with bouncy 3D effect */
+.btn-cute-rose {
+  font-family: 'Jua', sans-serif;
+  background-color: #ff5d8f;
+  color: white;
+  border: 4px solid #1e1b4b;
+  box-shadow: 4px 4px 0px #1e1b4b;
+  border-radius: 1.25rem;
+  transition: all 0.1s ease;
+  cursor: pointer;
+}
+
+.btn-cute-rose:hover {
+  background-color: #ff758f;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #1e1b4b;
+}
+
+.btn-cute-rose:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #1e1b4b;
+}
+
+.btn-cute-indigo {
+  font-family: 'Jua', sans-serif;
+  background-color: #6366f1;
+  color: white;
+  border: 4px solid #1e1b4b;
+  box-shadow: 4px 4px 0px #1e1b4b;
+  border-radius: 1.25rem;
+  transition: all 0.1s ease;
+  cursor: pointer;
+}
+
+.btn-cute-indigo:hover {
+  background-color: #818cf8;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #1e1b4b;
+}
+
+.btn-cute-indigo:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #1e1b4b;
+}
+
+.btn-cute-slate {
+  font-family: 'Jua', sans-serif;
+  background-color: #e2e8f0;
+  color: #1e1b4b;
+  border: 4px solid #1e1b4b;
+  box-shadow: 4px 4px 0px #1e1b4b;
+  border-radius: 1.25rem;
+  transition: all 0.1s ease;
+  cursor: pointer;
+}
+
+.btn-cute-slate:hover {
+  background-color: #f1f5f9;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #1e1b4b;
+}
+
+.btn-cute-slate:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #1e1b4b;
+}
+
+.btn-cute-yellow {
+  font-family: 'Jua', sans-serif;
+  background-color: #fcd34d;
+  color: #1e1b4b;
+  border: 4px solid #1e1b4b;
+  box-shadow: 4px 4px 0px #1e1b4b;
+  border-radius: 1.25rem;
+  transition: all 0.1s ease;
+  cursor: pointer;
+}
+
+.btn-cute-yellow:hover {
+  background-color: #fde047;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #1e1b4b;
+}
+
+.btn-cute-yellow:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #1e1b4b;
+}
+
+.btn-cute-green {
+  font-family: 'Jua', sans-serif;
+  background-color: #34d399;
+  color: #1e1b4b;
+  border: 4px solid #1e1b4b;
+  box-shadow: 4px 4px 0px #1e1b4b;
+  border-radius: 1.25rem;
+  transition: all 0.1s ease;
+  cursor: pointer;
+}
+
+.btn-cute-green:hover {
+  background-color: #6ee7b7;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #1e1b4b;
+}
+
+.btn-cute-green:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0px #1e1b4b;
+}
+
+/* Animations */
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.95; }
+}
+
+.pulse-slow {
+  animation: pulse-slow 2.5s infinite ease-in-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+
+.float-anim {
+  animation: float 4s infinite ease-in-out;
+}
+
+/* Mono typography override for technical metrics */
+.font-mono-custom {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Simple fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}

@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>섬유 퀴즈 버블 슈터 🫧</title>
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="./style.css" />
+    <script>
+      // Tailwind Config with Play CDN
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              pastelPink: '#ff758f',
+              pastelBlue: '#b5e2fa',
+              pastelYellow: '#fcd34d',
+              pastelGreen: '#a7f3d0',
+              cuteIndigo: '#6366f1',
+              charcoal: '#1e1b4b',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+              cute: ['Jua', 'sans-serif'],
+              dongle: ['Dongle', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="min-h-screen bg-gradient-to-br from-[#fffbeb] via-[#ffe4e6] to-[#e0f2fe] text-charcoal flex flex-col font-cute selection:bg-pastelPink selection:text-white">
+    
+    <!-- 1. Top Navigation Bar (헤더) -->
+    <header class="bg-white/80 backdrop-blur-md border-b-4 border-slate-900 px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 shrink-0 shadow-sm relative z-10">
+      <div class="flex items-center gap-3">
+        <!-- Cute Animated Logo -->
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#ff5d8f] to-[#fcd34d] flex items-center justify-center text-2xl shadow-[3px_3px_0px_#1e1b4b] border-2 border-slate-900 pulse-slow">
+          🦖
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-wide text-charcoal flex items-center gap-2">
+            섬유 퀴즈 버블 슈터
+            <span class="text-xs font-normal px-2.5 py-0.5 rounded-full bg-pastelYellow text-slate-950 border-2 border-slate-900">가정 교과 학습 팡팡!</span>
+          </h1>
+          <p class="text-xs text-indigo-900/80">섬유의 성질에 알맞은 버블을 맞춰 팡팡 터트려보세요! 🫧✨</p>
+        </div>
+      </div>
+
+      <!-- Quick Action Toolbar -->
+      <div class="flex items-center gap-2.5">
+        <!-- Toggle Study Book Button -->
+        <button id="btn-show-study" class="btn-cute-yellow px-4 py-2 text-xs font-bold flex items-center gap-1.5">
+          📖 섬유 도감 공부방
+        </button>
+
+        <button id="btn-toggle-sound" class="btn-cute-slate px-4 py-2 text-xs font-bold flex items-center gap-1.5">
+          🔊 소리 켬
+        </button>
+
+        <button id="btn-restart" class="btn-cute-rose px-4 py-2 text-xs font-bold flex items-center gap-1.5">
+          🔄 새 게임
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. Dual-Page View Container -->
+    <div class="flex-1 flex flex-col overflow-hidden relative">
+
+      <!-- ================= PAGE A: 섬유 도감 첫 시작 페이지 (STUDY SCREEN) ================= -->
+      <section id="study-start-page" class="absolute inset-0 z-20 bg-gradient-to-br from-[#fffbeb] via-[#fdf2f8] to-[#ecf9ff] overflow-y-auto p-4 md:p-8 flex flex-col items-center gap-6">
+        
+        <!-- Welcome Title Section -->
+        <div class="text-center max-w-2xl mt-2 animate-fade-in">
+          <span class="text-xs font-bold px-3 py-1 bg-pastelPink text-white border-2 border-slate-900 rounded-full shadow-[2px_2px_0px_#1e1b4b]">
+            🚀 가정 과목 섬유 완벽 마스터!
+          </span>
+          <h2 class="text-3xl md:text-4xl font-bold mt-3 text-slate-900 tracking-tight leading-normal">
+            🫧 보글보글 섬유 탐구 도감 🫧
+          </h2>
+          <p class="text-sm md:text-base text-slate-700 mt-2 leading-relaxed">
+            게임 시작 전에 아래의 <strong>10가지 섬유 성질</strong>을 먼저 공부해보세요!<br>
+            각 섬유의 특징을 눈에 익히면 버블 퀴즈 게임에서 높은 점수를 받을 수 있답니다! 🦖🔥
+          </p>
+        </div>
+
+        <!-- 10 Fiber Interactive Encyclopedia Cards Grid -->
+        <div class="w-full max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5 px-2">
+          
+          <!-- 면 (Cotton) -->
+          <div class="cute-card p-4 flex flex-col items-center text-center transition-all hover:scale-105" style="border-top-color: #EF4444; border-top-width: 8px;">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg border-2 border-slate-900 shadow-[2px_2px_0px_#000] mb-2" style="background-color: #EF4444;">
+              면
+            </div>
+            <h4 class="font-bold text-base text-slate-900">면 (Cotton)</h4>
+            <span class="text-[10px] bg-red-50 text-red-600 px-2 py-0.5 rounded-full border border-red-200 mt-1 font-sans">천연 식물성</span>
+            <div class="w-full border-t border-dashed border-slate-300 my-2.5"></div>
+            <ul class="text-left text-xs text-slate-700 space-y-1 w-full flex-1">
+              <li>✨ <strong>흡습성 우수</strong> (위생적)</li>
+              <li>✨ 피부 자극 적음 (면화)</li>
+              <li>✨ <strong>물에 젖으면 더 강해짐</strong></li>
+              <li>✨ 구김 쉬우나 세탁 편리</li>
+            </ul>
+            <p class="text-[11px] text-slate-500 bg-amber-50 p-2 rounded-lg border border-amber-100 mt-3 leading-relaxed">
+              아동복, 타월, 속옷 등에 널리 활용됩니다!
+            </p>
+          </div>
+
+          <!-- 마 (Linen) -->
+          <div class="cute-card p-4 flex flex-col items-center text-center transition-all hover:scale-105" style="border-top-color: #10B981; border-top-width: 8px;">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg border-2 border-slate-900 shadow-[2px_2px_0px_#000] mb-2" style="background-color: #10B981;">
+              마
+            </div>
+            <h4 class="font-bold text-base text-slate-900">마 (Linen)</h4>
+            <span class="text-[10px] bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full border border-emerald-200 mt-1 font-sans">천연 식물성</span>
+            <div class="w-full border-t border-dashed border-slate-300 my-2.5"></div>
+            <ul class="text-left text-xs text-slate-700 space-y-1 w-full flex-1">
+              <li>✨ <strong>열전도 최상</strong> (시원함)</li>
+              <li>✨ 통기성 우수 (여름용)</li>
+              <li>✨ 물에 강하나 <strong>구김 심함</strong></li>
+              <li>✨ 아마, 삼베 원료</li>
+            </ul>
+            <p class="text-[11px] text-slate-500 bg-amber-50 p-2 rounded-lg border border-amber-100 mt-3 leading-relaxed">
+              모시, 삼베옷처럼 여름 의류의 절대강자!
+            </p>
+          </div>
+
+          <!-- 모 (Wool) -->
+          <div class="cute-card p-4 flex flex-col items-center text-center transition-all hover:scale-105" style="border-top-color: #F59E0B; border-top-width: 8px;">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-slate-900 font-bold text-lg border-2 border-slate-900 shadow-[2px_2px_0px_#000] mb-2" style="background-color: #fcd34d;">
+              모
+            </div>
+            <h4 class="font-bold text-base text-slate-900">모 (Wool)</h4>
+            <span class="text-[10px] bg-amber-50 text-amber-600 px-2 py-0.5 rounded-full border border-amber-200 mt-1 font-sans">천연 동물성</span>
+            <div class="w-full border-t border-dashed border-slate-300 my-2.5"></div>
+            <ul class="text-left text-xs text-slate-700 space-y-1 w-full flex-1">
+              <li>✨ <strong>보온성 우수</strong> (양털)</li>
+              <li>✨ 탄성이 좋아 <strong>구김 적음</strong></li>
+              <li>✨ 열/습기에 수축 (주의)</li>
+              <li>✨ 해충(좀) 먹기 쉬움</li>
+            </ul>
+            <p class="text-[11px] text-slate-500 bg-amber-50 p-2 rounded-lg border border-amber-100 mt-3 leading-relaxed">
+              겨울용 스웨터, 정장, 털담요에 활용돼요!
+            </p>
+          </div>
+
+          <!-- 견 (Silk) -->
+          <div class="cute-card p-4 flex flex-col items-center text-center transition-all hover:scale-105" style="border-top-color: #8B5CF6; border-top-width: 8px;">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg border-2 border-slate-900 shadow-[2px_2px_0px_#000] mb-2" style="background-color: #8B5CF6;">
+              견
+            </div>
+            <h4 class="font-bold text-base text-slate-900">견 (Silk)</h4>
+            <span class="text-[10px] bg-violet-50 text-violet-600 px-2 py-0.5 rounded-full border border-violet-200 mt-1 font-sans">천연 동물성</span>
+            <div class="w-full border-t border-dashed border-slate-300 my-2.5"></div>
+            <ul class="text-left text-xs text-slate-700 space-y-1 w-full flex-1">
+              <li>✨ <strong>우아한 광택</strong> (누에고치)</li>
+              <li>✨ 촉감 매우 부드러움</li>
+              <li>✨ 드레이프성(유연) 우수</li>
+              <li>✨ 햇빛 노출 시 <strong>황변화</strong></li>
+            </ul>
+            <p class="text-[11px] text-slate-500 bg-amber-50 p-2 rounded-lg border border-amber-100 mt-3 leading-relaxed">
+              고급 한복, 스카프, 넥타이의 원료입니다.
+            </p>
+          </div>
+
+          <!-- 아세테이트 (Acetate) -->
+          <div class="cute-card p-4 flex flex-col items-center text-center transition-all hover:scale-105" style="border-top-color: #EC4899; border-top-width: 8px;">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg border-2 border-slate-900 shadow-[2px_2px_0px_#000] mb-2" style="background-color: #EC4899;">
+              아
+            </div>
+            <h4 class="font-bold text-base text-slate-900">아세테이트</h4>
+            <span class="text-[10px] bg-pink-50 text-pink-600 px-2 py-0.5 rounded-full border border-pink-200 mt-1 font-sans">반합성 섬유</span>
+            <div class="w-full border-t border-dashed border-slate-300 my-2.5"></div>
+            <ul class="text-left text-xs text-slate-700 space-y-1 w-full flex-1">
+              <li>✨ 실크와 유사한 예쁜 광택</li>
+              <li>✨ <strong>아세톤에 녹음</strong> (극도로 취약)</li>
+              <li>✨ 목재 펄프 천연 원료 가공</li>
+              <li>✨ 탄성이 우수하여 주름 방지</li>
+            </ul>
+            <p class="text-[11px] text-slate-500 bg-amber-50 p-2 rounded-lg border border-amber-100 mt-3 leading-relaxed">
+              아세톤(리무버)이 닿으면 녹아버리니 주의!
+            </p>
+          </div>
+
+          <!-- 레이온 (Rayon) -->
+          <div class="cute-card p-4 flex flex-col items-center text-center transition-all hover:scale-105" style="border-top-color: #3B82F6; border-top-width: 8px;">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg border-2 border-slate-900 shadow-[2px_2px_0px_#000] mb-2" style="background-color: #3B82F6;">
+              레
+            </div>
+            <h4 class="font-bold text-base text-slate-900">레이온 (Rayon)</h4>
+            <span class="text-[10px] bg-blue-50 text-blue-600 px-2 py-0.5 rounded-full border border-blue-200 mt-1 font-sans">재생 섬유</span>
+            <div class="w-full border-t border-dashed border-slate-300 my-2.5"></div>
+            <ul class="text-left text-xs text-slate-700 space-y-1 w-full flex-1">
+              <li>✨ <strong>정전기가 없는</strong> 매끄러움</li>
+              <li>✨ 목재 펄프가 주성분</li>
+              <li>✨ <strong>물에 젖으면 강도 반감</strong></li>
+              <li>✨ 인조 실크라고도 불림</li>
+            </ul>
+            <p class="text-[11px] text-slate-500 bg-amber-50 p-2 rounded-lg border border-amber-100 mt-3 leading-relaxed">
+              고급 정장의 안감이나 매끄러운 란제리 안감에 쏙!
+            </p>
+          </div>
+
+          <!-- 나일론 (Nylon) -->
+          <div class="cute-card p-4 flex flex-col items-center text-center transition-all hover:scale-105" style="border-top-color: #6366F1; border-top-width: 8px;">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg border-2 border-slate-900 shadow-[2px_2px_0px_#000] mb-2" style="background-color: #6366F1;">
+              나
+            </div>
+            <h4 class="font-bold text-base text-slate-900">나일론 (Nylon)</h4>
+            <span class="text-[10px] bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full border border-indigo-200 mt-1 font-sans">합성 섬유</span>
+            <div class="w-full border-t border-dashed border-slate-300 my-2.5"></div>
+            <ul class="text-left text-xs text-slate-700 space-y-1 w-full flex-1">
+              <li>✨ <strong>마찰 강도 최강</strong> (질김)</li>
+              <li>✨ 탄성이 좋아 구김 없음</li>
+              <li>✨ <strong>인류 최초의 합성 섬유</strong></li>
+              <li>✨ 열, 햇빛, 정전기에 약함</li>
+            </ul>
+            <p class="text-[11px] text-slate-500 bg-amber-50 p-2 rounded-lg border border-amber-100 mt-3 leading-relaxed">
+              스타킹, 칫솔모, 아웃도어 튼튼한 가방의 원료!
+            </p>
+          </div>
+
+          <!-- 아크릴 (Acrylic) -->
+          <div class="cute-card p-4 flex flex-col items-center text-center transition-all hover:scale-105" style="border-top-color: #14B8A6; border-top-width: 8px;">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg border-2 border-slate-900 shadow-[2px_2px_0px_#000] mb-2" style="background-color: #14B8A6;">
+              아
+            </div>
+            <h4 class="font-bold text-base text-slate-900">아크릴 (Acrylic)</h4>
+            <span class="text-[10px] bg-teal-50 text-teal-600 px-2 py-0.5 rounded-full border border-teal-200 mt-1 font-sans">합성 섬유</span>
+            <div class="w-full border-t border-dashed border-slate-300 my-2.5"></div>
+            <ul class="text-left text-xs text-slate-700 space-y-1 w-full flex-1">
+              <li>✨ <strong>인조 울</strong> (양모와 유사)</li>
+              <li>✨ <strong>햇빛 저항 최강</strong> (일광)</li>
+              <li>✨ 가볍고 보온성이 우수함</li>
+              <li>✨ 해충/곰팡이에 매우 강함</li>
+            </ul>
+            <p class="text-[11px] text-slate-500 bg-amber-50 p-2 rounded-lg border border-amber-100 mt-3 leading-relaxed">
+              야외 천막, 겨울 니트, 포근한 담요에 쓰여요!
+            </p>
+          </div>
+
+          <!-- 폴리우레탄 (Polyurethane) -->
+          <div class="cute-card p-4 flex flex-col items-center text-center transition-all hover:scale-105" style="border-top-color: #84CC16; border-top-width: 8px;">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-slate-900 font-bold text-lg border-2 border-slate-900 shadow-[2px_2px_0px_#000] mb-2" style="background-color: #84CC16;">
+              우
+            </div>
+            <h4 class="font-bold text-base text-slate-900">폴리우레탄</h4>
+            <span class="text-[10px] bg-lime-50 text-lime-600 px-2 py-0.5 rounded-full border border-lime-200 mt-1 font-sans">합성 섬유</span>
+            <div class="w-full border-t border-dashed border-slate-300 my-2.5"></div>
+            <ul class="text-left text-xs text-slate-700 space-y-1 w-full flex-1">
+              <li>✨ <strong>신축성 최강</strong> (500% 연장)</li>
+              <li>✨ 회복탄력 우수 (스판덱스)</li>
+              <li>✨ 고무보다 가볍고 화학약품 강함</li>
+              <li>✨ 햇빛과 열에 장시간 약함</li>
+            </ul>
+            <p class="text-[11px] text-slate-500 bg-amber-50 p-2 rounded-lg border border-amber-100 mt-3 leading-relaxed">
+              수영복, 등산복, 고신축 스타킹 등에 배합됩니다!
+            </p>
+          </div>
+
+          <!-- 폴리에스터 (Polyester) -->
+          <div class="cute-card p-4 flex flex-col items-center text-center transition-all hover:scale-105" style="border-top-color: #F97316; border-top-width: 8px;">
+            <div class="w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg border-2 border-slate-900 shadow-[2px_2px_0px_#000] mb-2" style="background-color: #F97316;">
+              폴
+            </div>
+            <h4 class="font-bold text-base text-slate-900">폴리에스터</h4>
+            <span class="text-[10px] bg-orange-50 text-orange-600 px-2 py-0.5 rounded-full border border-orange-200 mt-1 font-sans">합성 섬유</span>
+            <div class="w-full border-t border-dashed border-slate-300 my-2.5"></div>
+            <ul class="text-left text-xs text-slate-700 space-y-1 w-full flex-1">
+              <li>✨ <strong>생산 및 사용량 1위</strong></li>
+              <li>✨ 구김 없고 형태 복원력 뛰어남</li>
+              <li>✨ <strong>건조 속도 초고속</strong> (흡습 없음)</li>
+              <li>✨ 해충/약품에 고루 강함</li>
+            </ul>
+            <p class="text-[11px] text-slate-500 bg-amber-50 p-2 rounded-lg border border-amber-100 mt-3 leading-relaxed">
+              스포츠 티셔츠, 일상 캐주얼웨어 등 전세계 대세!
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Big Cute Play CTA Button -->
+        <div class="mt-4 mb-8">
+          <button id="btn-start-play" class="btn-cute-rose px-12 py-5 text-xl font-bold flex items-center gap-3 animate-bounce shadow-lg">
+            🎮 섬유 탐구 완료! 신나는 퀴즈 게임 시작하기! 🦖✨
+          </button>
+        </div>
+
+      </section>
+
+
+      <!-- ================= PAGE B: 버블 슈터 게임 플레이 페이지 (GAME BOARD) ================= -->
+      <section id="game-play-page" class="hidden flex-1 flex flex-col md:flex-row overflow-hidden">
+        
+        <!-- [중앙 패널] 버블 슈터 플레이 보드 (Canvas Container) -->
+        <div class="flex-1 bg-[#fffcee] p-4 md:p-6 flex flex-col items-center justify-center overflow-y-auto gap-4 relative">
+          
+          <!-- 실시간 퀴즈 디스플레이 보드 (가장 중요한 부분) -->
+          <div class="w-full max-w-[420px] bg-white border-4 border-slate-900 rounded-3xl p-4 shadow-[4px_4px_0px_#1e1b4b] flex items-center justify-between gap-3 relative overflow-hidden shrink-0">
+            <!-- Background decoration -->
+            <div class="absolute -right-6 -bottom-6 w-20 h-20 rounded-full bg-pink-500/10 blur-xl"></div>
+            
+            <div class="flex-1">
+              <span class="text-[10px] tracking-wider text-pastelPink font-bold block mb-1">📢 이 성질을 가진 섬유를 맞추세요!</span>
+              <div id="loaded-char-text" class="text-sm md:text-base font-bold text-slate-900 tracking-wide leading-relaxed animate-fade-in">
+                글자 로딩 중...
+              </div>
+            </div>
+            
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <span class="text-[9px] text-slate-500 font-bold tracking-wider">미션 타입</span>
+              <div id="loaded-fiber-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#ff5d8f] text-white border-2 border-slate-900 transition-all shadow-sm">
+                ❓ QUIZ
+              </div>
+            </div>
+          </div>
+
+          <!-- 버블 슈팅 캔버스 프레임 (Responsive height configuration) -->
+          <div id="canvas-container" class="relative select-none max-h-[50vh] md:max-h-[55vh] aspect-[480/600] w-full max-w-[420px] mx-auto flex items-center justify-center shrink-0">
+            <canvas id="game-canvas" class="w-full h-full block"></canvas>
+
+            <!-- 콤보 멀티플라이어 시각 표시기 -->
+            <div class="absolute top-12 left-4 px-3 py-1 rounded-full bg-white/95 border-2 border-[#ff5d8f] text-xs flex items-center gap-1.5 shadow-md select-none text-slate-800">
+              <span class="w-2.5 h-2.5 rounded-full bg-pink-500 animate-ping"></span>
+              <span>콤보: <span id="combo-display" class="text-pink-500 font-bold">1x</span></span>
+            </div>
+
+            <!-- 실패 페이지 (Game Over Overlay) -->
+            <div id="game-over-overlay" class="hidden absolute inset-0 bg-white/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-30 animate-fade-in">
+              <div class="w-24 h-24 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center text-5xl mb-4 animate-bounce border-4 border-slate-900 shadow-[4px_4px_0px_#000]">
+                😭
+              </div>
+              <h2 class="text-3xl font-bold text-rose-500 mb-2 tracking-wide">앗! 실패했어요...</h2>
+              <p class="text-sm text-slate-700 max-w-xs mb-6 leading-relaxed">
+                섬유 버블들이 위험 한계선을 넘어버렸어요! 다시 한번 성질을 잘 기억하고 도전해 봐요! 🦖
+              </p>
+              <button onclick="startNewGame(1)" class="btn-cute-rose px-6 py-3 text-lg font-bold">
+                ✨ 처음부터 다시 도전! ✨
+              </button>
+            </div>
+
+            <!-- 성공 페이지 (Game Win / Level Clear Overlay) -->
+            <div id="game-win-overlay" class="hidden absolute inset-0 bg-white/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-30 animate-fade-in">
+              <div class="w-24 h-24 rounded-full bg-amber-100 text-amber-500 flex items-center justify-center text-5xl mb-4 animate-bounce border-4 border-slate-900 shadow-[4px_4px_0px_#000]">
+                👑
+              </div>
+              <h2 class="text-3xl font-bold text-amber-500 mb-2 tracking-wide">🎉 스테이지 클리어! 🎉</h2>
+              <p id="win-overlay-desc" class="text-sm text-slate-700 max-w-xs mb-6 leading-relaxed">
+                최고예요! 보드 위의 모든 섬유 버블들을 완벽하게 매칭하여 정복했습니다!
+              </p>
+              <div class="flex flex-col gap-2.5 w-full max-w-xs mb-6 bg-[#fffbeb] p-4 rounded-2xl border-4 border-slate-900 shadow-[4px_4px_0px_#000]">
+                <div class="flex justify-between items-center text-sm text-indigo-900">
+                  <span>획득 점수:</span>
+                  <span id="win-score" class="font-bold text-lg text-[#ff5d8f]">0 점</span>
+                </div>
+                <div class="flex justify-between items-center text-sm text-indigo-900">
+                  <span>현재 단계:</span>
+                  <span id="win-stage" class="font-bold text-lg text-[#34d399]">STAGE 1</span>
+                </div>
+              </div>
+              <button id="btn-next-stage" class="btn-cute-indigo px-8 py-3.5 text-lg font-bold">
+                🌈 다음 단계 학습하러 가기! 🌈
+              </button>
+            </div>
+          </div>
+
+          <!-- 슈팅 대포 하단 컨트롤바 -->
+          <div class="w-full max-w-[420px] flex items-center justify-between gap-4 px-1 shrink-0">
+            
+            <!-- 스왑 버튼 -->
+            <button id="btn-swap" class="btn-cute-indigo flex-1 py-3 px-4 flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 text-pastelYellow animate-spin-slow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+              </svg>
+              버블 스왑하기 (Space)
+            </button>
+
+            <!-- 다음 버블 미리보기 패널 -->
+            <div class="flex items-center gap-3 bg-white border-4 border-slate-900 px-3.5 py-1.5 rounded-2xl shrink-0 shadow-[3px_3px_0px_#1e1b4b] max-w-[180px]">
+              <div id="next-bubble-circle" class="w-5 h-5 rounded-full border border-slate-300 bg-slate-400 shrink-0 shadow-inner"></div>
+              <div class="text-left min-w-0">
+                <span class="text-[9px] text-[#ff5d8f] font-bold block uppercase leading-none mb-0.5">NEXT QUIZ</span>
+                <span id="next-fiber-name" class="text-xs font-bold text-slate-800 truncate block">대기 중...</span>
+                <span id="next-char-preview" class="hidden"></span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- [우측 패널] 실시간 스코어보드 및 피드백 기록 로그 -->
+        <div class="w-full md:w-80 bg-white border-t-4 md:border-t-0 md:border-l-4 border-slate-900 flex flex-col h-auto md:h-full shrink-0">
+          
+          <!-- 점수판 정보 (Top) -->
+          <div class="p-5 border-b-4 border-slate-900 bg-[#fffcee] flex flex-col gap-4 shrink-0">
+            <div class="flex items-center justify-between">
+              <span id="level-display" class="px-3 py-1 rounded-full text-xs font-bold bg-[#ff5d8f] text-white border-2 border-slate-900 shadow-[2px_2px_0px_#000]">STAGE 1</span>
+              <div class="flex items-center gap-1.5 text-xs text-indigo-950 font-bold">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>실시간 피드백</span>
+              </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-3">
+              <!-- Current Score -->
+              <div class="bg-white border-2 border-slate-900 p-3.5 rounded-xl flex flex-col shadow-[3px_3px_0px_#1e1b4b]">
+                <span class="text-[10px] text-slate-500 font-bold tracking-wider">MY SCORE</span>
+                <span id="score-display" class="text-2xl font-bold text-slate-900 font-mono-custom mt-1">0</span>
+              </div>
+              <!-- High Score -->
+              <div class="bg-white border-2 border-slate-900 p-3.5 rounded-xl flex flex-col shadow-[3px_3px_0px_#1e1b4b]">
+                <span class="text-[10px] text-slate-500 font-bold tracking-wider">HIGH SCORE</span>
+                <span id="highscore-display" class="text-2xl font-bold text-amber-500 font-mono-custom mt-1">0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI 피드백 해설 카드 -->
+          <div class="p-5 border-b-4 border-slate-900 bg-[#fffcee]/30 shrink-0">
+            <span class="text-[10px] font-bold text-[#ff5d8f] block mb-2">💡 마지막 발사 분석 및 퀴즈 해설</span>
+            <div class="bg-white border-2 border-slate-900 rounded-xl p-4 flex gap-3.5 items-start shadow-[3px_3px_0px_#1e1b4b]">
+              <div id="feedback-icon-container" class="shrink-0 mt-0.5">
+                <div class="w-11 h-11 rounded-full bg-amber-100 text-amber-500 flex items-center justify-center font-bold text-xl border-2 border-slate-900 shadow-[2px_2px_0px_#000]">🦖</div>
+              </div>
+              <div class="flex-1 min-w-0 text-slate-900">
+                <h3 id="feedback-title" class="font-bold text-sm text-slate-900">체험형 섬유 학습터</h3>
+                <p id="feedback-desc" class="text-xs text-slate-600 leading-relaxed mt-1">도감에서 배운 성질과 알맞은 이름의 섬유를 조준하여 쏘세요!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 실시간 정답/오답 로그 기록 피드 -->
+          <div class="flex-1 flex flex-col overflow-hidden min-h-[200px] bg-[#fafaf9]">
+            <div class="px-5 py-3 border-b-2 border-slate-900 bg-white flex justify-between items-center shrink-0">
+              <span class="text-[11px] font-bold text-slate-700 uppercase">최근 발사 결과 목록</span>
+              <span class="text-[10px] text-pastelPink font-bold">실시간 분석 피드 🫧</span>
+            </div>
+            
+            <div id="log-feed" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+              <!-- script.js에 의해 동적으로 생성 삽입되는 피드 항목들 -->
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- 3. Keyboard Shortcut Helper Listener -->
+    <script>
+      // 스페이스바를 누르면 스왑이 가능하도록 단축키 연결
+      window.addEventListener("keydown", (e) => {
+        if (e.code === "Space") {
+          e.preventDefault();
+          const swapBtn = document.getElementById("btn-swap");
+          if (swapBtn) swapBtn.click();
+        }
+      });
+    </script>
+    
+    <!-- Custom script binding -->
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
